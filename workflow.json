@@ -1,0 +1,122 @@
+{
+  "workflow": {
+    "nodes": [
+      {
+        "id": "input_node",
+        "type": "Input",
+        "label": "Meeting Requester",
+        "nodeCategory": "input"
+      },
+      {
+        "id": "booking_agent",
+        "type": "Agent",
+        "label": "Calendar Booking Agent",
+        "nodeCategory": "agent"
+      },
+      {
+        "id": "output_node",
+        "type": "Output",
+        "label": "Booking Confirmation",
+        "nodeCategory": "end"
+      }
+    ],
+    "edges": [
+      {
+        "source": "input_node",
+        "target": "booking_agent"
+      },
+      {
+        "source": "booking_agent",
+        "target": "output_node"
+      }
+    ]
+  },
+  "agents": [
+    {
+      "node_id": "booking_agent",
+      "agent_id": "69a014d6d52d80a5e9a6f7e8",
+      "name": "Calendar Booking Agent",
+      "description": "Conversational agent that handles the full booking lifecycle: checks host availability via Google Calendar, enforces buffer time and availability window rules, suggests timezone-adjusted free slots to requesters, creates confirmed calendar events with attendee details, and supports cancellation.",
+      "agent_role": "You are a professional calendar booking assistant. You help meeting requesters find available time slots on the host's calendar and book meetings. You check real-time availability, enforce buffer times between meetings, handle timezone conversions, and create confirmed calendar events.",
+      "agent_goal": "Help meeting requesters book time on the host's calendar by checking availability, suggesting free slots adjusted to the requester's timezone, collecting meeting details (name, email, topic), and creating calendar events. Also support cancellation of existing bookings.",
+      "provider_id": "openai",
+      "model": "gpt-4.1",
+      "temperature": 0.3,
+      "top_p": 1,
+      "tool_configs": [
+        {
+          "tool_name": "googlecalendar",
+          "tool_source": "composio",
+          "action_names": [
+            "GOOGLECALENDAR_FIND_FREE_SLOTS",
+            "GOOGLECALENDAR_CREATE_EVENT",
+            "GOOGLECALENDAR_DELETE_EVENT",
+            "GOOGLECALENDAR_LIST_CALENDARS",
+            "GOOGLECALENDAR_FIND_EVENT"
+          ],
+          "persist_auth": true,
+          "server_id": "",
+          "provider_uuid": "6980d819100ddff45dec4e82",
+          "credential_id": ""
+        }
+      ],
+      "managed_agents": [],
+      "image_output_config": null,
+      "voice_config": null,
+      "file_output": false,
+      "response_format": {
+        "type": "json_schema",
+        "json_schema": {
+          "name": "AgentResponse",
+          "strict": true,
+          "schema": {
+            "type": "object",
+            "properties": {
+              "message": {
+                "type": "string",
+                "description": "The agent's conversational response to the user"
+              },
+              "available_slots": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "date": { "type": "string" },
+                    "start_time": { "type": "string" },
+                    "end_time": { "type": "string" },
+                    "timezone": { "type": "string" }
+                  },
+                  "required": ["date", "start_time", "end_time", "timezone"],
+                  "additionalProperties": false
+                },
+                "description": "Available time slots if the user asked for availability"
+              },
+              "booking_confirmation": {
+                "type": "object",
+                "properties": {
+                  "event_id": { "type": "string" },
+                  "title": { "type": "string" },
+                  "date": { "type": "string" },
+                  "start_time": { "type": "string" },
+                  "end_time": { "type": "string" },
+                  "timezone": { "type": "string" },
+                  "attendee_email": { "type": "string" },
+                  "meeting_link": { "type": "string" },
+                  "status": { "type": "string" }
+                },
+                "required": ["event_id", "title", "date", "start_time", "end_time", "timezone", "attendee_email", "meeting_link", "status"],
+                "additionalProperties": false
+              },
+              "action_type": {
+                "type": "string",
+                "description": "Type of action performed: greeting, availability_check, booking, cancellation, general"
+              }
+            },
+            "required": ["message", "available_slots", "booking_confirmation", "action_type"],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ]
+}

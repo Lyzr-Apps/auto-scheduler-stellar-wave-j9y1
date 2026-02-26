@@ -1,0 +1,54 @@
+{
+  "agent_name": "Calendar Booking Agent",
+  "agent_id": "69a014d6d52d80a5e9a6f7e8",
+  "description": "Conversational agent that handles the full booking lifecycle: checks host availability via Google Calendar, enforces buffer time and availability window rules, suggests timezone-adjusted free slots to requesters, creates confirmed calendar events with attendee details, and supports cancellation.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "message": "string",
+    "available_slots": [
+      {
+        "date": "string",
+        "start_time": "string",
+        "end_time": "string",
+        "timezone": "string"
+      }
+    ],
+    "booking_confirmation": {
+      "event_id": "string",
+      "title": "string",
+      "date": "string",
+      "start_time": "string",
+      "end_time": "string",
+      "timezone": "string",
+      "attendee_email": "string",
+      "meeting_link": "string",
+      "status": "string"
+    },
+    "action_type": "string"
+  },
+  "example_response": {
+    "message": "The agent's conversational response to the user",
+    "available_slots": [
+      {
+        "date": "sample string",
+        "start_time": "sample string",
+        "end_time": "sample string",
+        "timezone": "sample string"
+      }
+    ],
+    "booking_confirmation": {
+      "event_id": "sample string",
+      "title": "sample string",
+      "date": "sample string",
+      "start_time": "sample string",
+      "end_time": "sample string",
+      "timezone": "sample string",
+      "attendee_email": "sample string",
+      "meeting_link": "sample string",
+      "status": "sample string"
+    },
+    "action_type": "Type of action performed: greeting, availability_check, booking, cancellation, general"
+  }
+}
